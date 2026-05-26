@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Striker Invoices | Complete Enterprise Suite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    :root{--p:#3b82f6;--s:#10b981;--w:#f59e0b;--d:#ef4444;--bg:#f1f5f9;--sf:#fff;--bd:#e2e8f0;--t:#0f172a;--ts:#64748b}
+    body.dark{--bg:#0f172a;--sf:#1e293b;--bd:#334155;--t:#f1f5f9;--ts:#94a3b8}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);display:flex;height:100vh;overflow:hidden}
+    .login-scr{display:flex;width:100%;height:100vh;background:linear-gradient(135deg,#0f172a,#1e293b);align-items:center;justify-content:center}
+    .login-box{background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:40px;width:90%;max-width:400px;color:white}
+    .login-box h2{font-size:1.8rem;margin-bottom:8px}
+    .login-box input{width:100%;padding:14px;margin-bottom:12px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;color:white;font-family:inherit;font-size:0.95rem}
+    .login-box button{width:100%;padding:14px;background:linear-gradient(135deg,#3b82f6,#2563eb);border:none;border-radius:12px;color:white;font-weight:600;font-size:1rem;cursor:pointer}
+    .sidebar{width:250px;background:var(--sf);border-right:1px solid var(--bd);padding:20px 14px;display:flex;flex-direction:column}
+    .logo{font-size:1.4rem;font-weight:800;margin-bottom:28px;color:var(--p)}
+    .nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:0.88rem;color:var(--ts);cursor:pointer;margin-bottom:2px;font-weight:500}
+    .nav-item:hover{background:var(--bg);color:var(--t)}
+    .nav-item.active{background:var(--p);color:white;font-weight:600}
+    .main-content{flex:1;display:flex;flex-direction:column;overflow:hidden}
+    .topbar{background:var(--sf);border-bottom:1px solid var(--bd);padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+    .topbar h2{font-size:1.25rem;font-weight:700}
+    .page-content{flex:1;overflow-y:auto;padding:20px 24px}
+    .card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+    .btn{padding:8px 16px;border-radius:20px;font-weight:600;font-size:0.82rem;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+    .btn-p{background:var(--p);color:white}.btn-o{background:transparent;border:1.5px solid var(--bd);color:var(--t)}
+    .btn-s{background:var(--s);color:white}.btn-d{background:var(--d);color:white}
+    .btn-sm{padding:5px 12px;font-size:0.78rem}
+    .btn-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    input,select{background:var(--bg);border:1.5px solid var(--bd);border-radius:8px;padding:9px 14px;font-size:0.88rem;color:var(--t);font-family:inherit;width:100%}
+    input:focus,select:focus{outline:none;border-color:var(--p)}
+    table{width:100%;border-collapse:collapse}
+    th{font-size:0.75rem;text-transform:uppercase;color:var(--ts);font-weight:600;padding:10px 12px;text-align:left;border-bottom:2px solid var(--bd)}
+    td{padding:10px 12px;border-bottom:1px solid var(--bd);font-size:0.88rem}
+    .badge{padding:3px 10px;border-radius:12px;font-size:0.72rem;font-weight:600}
+    .badge-s{background:#d1fae5;color:#065f46}.badge-w{background:#fef3c7;color:#92400e}.badge-d{background:#fee2e2;color:#991b1b}
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;z-index:100}
+    .modal-overlay.active{display:flex}
+    .modal{background:var(--sf);border-radius:14px;padding:24px;max-width:1100px;width:95%;max-height:85vh;overflow-y:auto}
+    .toast-wrap{position:fixed;top:16px;right:16px;z-index:200}
+    .toast{padding:10px 18px;border-radius:20px;background:var(--t);color:var(--bg);font-size:0.82rem;animation:slideIn 0.3s;margin-bottom:6px}
+    .toast-s{background:#10b981;color:white}
+    @keyframes slideIn{from{transform:translateX(120%)}to{transform:translateX(0)}}
+    .search-wrapper{position:relative}
+    .search-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--sf);border:1px solid var(--bd);border-radius:8px;max-height:240px;overflow-y:auto;z-index:30;display:none}
+    .search-dropdown.active{display:block}
+    .dropdown-item{padding:10px 14px;cursor:pointer;display:flex;justify-content:space-between;border-bottom:1px solid var(--bd);font-size:0.85rem}
+    .dropdown-item:hover{background:var(--bg)}
+    .split{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+    .cart-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd)}
+    /* POS THERMAL BILL FORMAT */
+    .pos-bill{background:#fff;color:#000;width:80mm;margin:0 auto;padding:5mm;font-family:'Source Code Pro',monospace;font-size:9px;line-height:1.3;border:1px dashed #999}
+    .pos-bill .bill-header{text-align:center;border-bottom:1px dashed #000;padding-bottom:3px;margin-bottom:4px}
+    .pos-bill .bill-row{display:flex;justify-content:space-between;padding:1px 0}
+    .pos-bill .bill-divider{border-top:1px dashed #000;margin:3px 0}
+    .pos-bill .bill-total{text-align:right;font-weight:bold;font-size:11px}
+    .a4-bill{background:#fff;color:#000;width:210mm;margin:0 auto;padding:12mm;font-family:Inter;border:1px solid #ddd}
+    .a4-bill .h{display:flex;justify-content:space-between;border-bottom:2px solid #2563eb;padding-bottom:12px;margin-bottom:15px}
+    .a4-bill table{width:100%;border-collapse:collapse;margin:12px 0}
+    .a4-bill th{background:#2563eb;color:white;padding:8px;font-size:10px}
+    .a4-bill td{padding:6px;border-bottom:1px solid #ddd;font-size:10px}
+    .scanner-indicator{display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--bg);border-radius:20px;font-size:0.75rem;color:var(--ts)}
+    .scanner-dot{width:8px;height:8px;border-radius:50%;background:#10b981}
+    .scanner-dot.scanning{background:#3b82f6;animation:pulse 0.8s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+    @media(max-width:900px){.split{grid-template-columns:1fr}.sidebar{width:70px}.sidebar .nav-item span,.sidebar .logo span{display:none}}
+  </style>
+</head>
+<body>
+  <div id="loginScreen" class="login-scr">
+    <div class="login-box"><h2>⚡ Striker Invoices</h2><p style="color:#94a3b8;margin-bottom:20px;">Enterprise Billing Suite</p><input id="loginEmail" value="admin@striker.com" placeholder="Email"><input id="loginPassword" type="password" value="password123" placeholder="Password"><button id="loginBtn">Sign In</button><p style="text-align:center;margin-top:12px;color:#64748b;font-size:0.8rem;">admin@striker.com / password123</p></div>
+  </div>
+
+  <div id="appScreen" style="display:none;width:100%;height:100vh;">
+    <div class="toast-wrap" id="toastWrap"></div>
+    <div class="modal-overlay" id="modalOverlay"><div class="modal" id="modalContent"></div></div>
+    <aside class="sidebar">
+      <div class="logo"><i class="fas fa-bolt"></i><span>Striker</span></div>
+      <div class="scanner-indicator"><span class="scanner-dot" id="scannerDot"></span><span>Scanner Ready</span></div>
+      <nav style="margin-top:16px;">
+        <div class="nav-item active" data-page="dashboard"><i class="fas fa-home"></i><span>Dashboard</span></div>
+        <div class="nav-item" data-page="billing"><i class="fas fa-cash-register"></i><span>Billing</span></div>
+        <div class="nav-item" data-page="returns"><i class="fas fa-undo-alt"></i><span>Returns</span></div>
+        <div class="nav-item" data-page="bills"><i class="fas fa-file-invoice"></i><span>Bills</span></div>
+        <div class="nav-item" data-page="inventory"><i class="fas fa-boxes"></i><span>Inventory</span></div>
+        <div class="nav-item" data-page="settings"><i class="fas fa-cog"></i><span>Settings</span></div>
+      </nav>
+      <button class="btn btn-o btn-sm" id="logoutBtn" style="margin-top:auto;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><h2 id="pageTitle">Dashboard</h2><span id="clockDisplay" style="font-size:0.82rem;color:var(--ts);"></span></header>
+      <div class="page-content" id="pageContent"></div>
+    </main>
+  </div>
+
+  <script>
+    if(!localStorage.getItem('striker_users'))localStorage.setItem('striker_users',JSON.stringify([{email:'admin@striker.com',password:'password123',name:'Admin'}]));
+    
+    var APP={inventory:[{id:1,name:'Wireless Mouse',barcode:'89010001',price:800,cost:500,stock:45},{id:2,name:'Keyboard',barcode:'89010002',price:2200,cost:1400,stock:12},{id:3,name:'USB-C Hub',barcode:'89010003',price:1500,cost:900,stock:28},{id:4,name:'Monitor Stand',barcode:'89010004',price:3200,cost:2000,stock:8},{id:5,name:'HDMI Cable',barcode:'89010005',price:450,cost:200,stock:60},{id:6,name:'Webcam',barcode:'89010006',price:2400,cost:1500,stock:15}],customers:[{id:1,name:'Rahul Sharma',phone:'9876543210'},{id:2,name:'Walk-in Customer',phone:''}],sales:[],returns:[],billNo:1,returnNo:1,settings:{company:'STRIKER ENTERPRISE',gstin:'27ABCDE1234F1Z5',taxRate:18,upiId:'striker@upi',upiName:'STRIKER'}};
+    var cart=[],currentPage='dashboard',selectedCustomer=APP.customers[1],returnItems=[],selectedReturnBill=null,barcodeBuffer='',barcodeTimer=null,lastKeyTime=0,audioCtx=null;
+    
+    function save(){localStorage.setItem('striker_data',JSON.stringify(APP))}
+    function load(){var d=localStorage.getItem('striker_data');if(d)try{APP=JSON.parse(d)}catch(e){}if(APP.sales.length===0){for(var i=0;i<5;i++){var it=APP.inventory[0];APP.sales.push({billNo:i+1,date:new Date(Date.now()-i*86400000).toISOString(),customer:'Walk-in Customer',items:[{id:it.id,name:it.name,price:it.price,qty:2}],subtotal:it.price*2,tax:it.price*2*0.18,total:it.price*2*1.18,status:'paid',payment:'Cash'})}APP.billNo=6}save()}
+    function beep(f,d){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=f;g.gain.setValueAtTime(0.3,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+d/1000);o.start();o.stop(audioCtx.currentTime+d/1000)}catch(e){}}
+    function toast(m,t){var w=document.getElementById('toastWrap');var el=document.createElement('div');el.className='toast'+(t==='success'?' toast-s':'');el.textContent=m;w.appendChild(el);setTimeout(function(){el.remove()},2000)}
+    function openModal(h){document.getElementById('modalContent').innerHTML=h;document.getElementById('modalOverlay').classList.add('active')}
+    function closeModal(){document.getElementById('modalOverlay').classList.remove('active')}
+    
+    document.getElementById('loginBtn').onclick=function(){
+      var users=JSON.parse(localStorage.getItem('striker_users'));
+      if(users.find(function(u){return u.email===document.getElementById('loginEmail').value&&u.password===document.getElementById('loginPassword').value})){
+        document.getElementById('loginScreen').style.display='none';document.getElementById('appScreen').style.display='flex';
+        load();render();setInterval(function(){document.getElementById('clockDisplay').textContent=new Date().toLocaleString('en-IN')},1000);
+        toast('Welcome! Scanner ready.','success');
+      }else{alert('Invalid credentials! Use admin@striker.com / password123')}
+    };
+    
+    document.getElementById('logoutBtn').onclick=function(){document.getElementById('appScreen').style.display='none';document.getElementById('loginScreen').style.display='flex'};
+    document.getElementById('modalOverlay').onclick=function(e){if(e.target===document.getElementById('modalOverlay'))closeModal()};
+    
+    function navigate(p){currentPage=p;document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active')});var nav=document.querySelector('[data-page="'+p+'"]');if(nav)nav.classList.add('active');document.getElementById('pageTitle').textContent=p.charAt(0).toUpperCase()+p.slice(1);render();if(p==='billing')setTimeout(function(){var s=document.getElementById('si');if(s)s.focus()},300)}
+    document.querySelectorAll('.nav-item').forEach(function(item){item.onclick=function(){navigate(this.dataset.page)}});
+    
+    function addToCart(id){var p=APP.inventory.find(function(x){return x.id===id});if(!p)return;var e=cart.find(function(x){return x.id===id});if(e)e.qty++;else cart.push({id:p.id,name:p.name,price:p.price,qty:1});beep(800,60);save();if(currentPage==='billing')render()}
+    
+    // POS THERMAL BILL FORMAT
+    function generatePOSBill(saleData){
+      var bd=new Date(saleData.date).toLocaleDateString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric'});
+      var bill='<div class="pos-bill">';
+      bill+='<div class="bill-header"><b>STRIKER INVOICE</b></div>';
+      bill+='<div class="bill-divider"></div>';
+      bill+='<div class="bill-row"><span>Bill No :</span><span>'+String(saleData.billNo).padStart(3,'0')+'</span></div>';
+      bill+='<div class="bill-row"><span>Date    :</span><span>'+bd+'</span></div>';
+      bill+='<div class="bill-divider"></div>';
+      bill+='<div class="bill-row"><span>Customer:</span><span>'+saleData.customer+'</span></div>';
+      bill+='<div class="bill-divider"></div>';
+      bill+='<div class="bill-row"><b>ITEM</b><b>QTY</b><b>PRICE</b><b>TOTAL</b></div>';
+      bill+='<div class="bill-divider"></div>';
+      for(var i=0;i<saleData.items.length;i++){
+        var item=saleData.items[i];
+        bill+='<div class="bill-row"><span>'+item.name.substring(0,15)+'</span><span>'+item.qty+'</span><span>'+item.price+'</span><span>'+(item.price*item.qty)+'</span></div>';
+      }
+      bill+='<div class="bill-divider"></div>';
+      bill+='<div class="bill-row"><span>Subtotal :</span><span>'+saleData.subtotal.toFixed(0)+'</span></div>';
+      bill+='<div class="bill-row"><span>Discount :</span><span>0</span></div>';
+      bill+='<div class="bill-divider"></div>';
+      bill+='<div class="bill-row bill-total"><span>GRAND TOTAL:</span><span>₹ '+saleData.total.toFixed(0)+'</span></div>';
+      bill+='<div class="bill-divider"></div>';
+      bill+='<div class="bill-row"><span>Payment Mode:</span><span>'+(saleData.payment||'Cash')+'</span></div>';
+      bill+='<div class="bill-divider"></div>';
+      bill+='<div style="text-align:center;margin-top:4px;"><b>THANK YOU, VISIT AGAIN</b></div>';
+      bill+='</div>';
+      return bill;
+    }
+    
+    function completeSale(paymentMode){
+      if(cart.length===0){toast('Cart empty!','error');return}
+      var st=cart.reduce(function(s,i){return s+i.price*i.qty},0),tx=st*0.09;
+      var sale={billNo:APP.billNo,date:new Date().toISOString(),customer:selectedCustomer.name,items:JSON.parse(JSON.stringify(cart)),subtotal:st,tax:tx*2,total:st+tx*2,status:'paid',payment:paymentMode||'Cash'};
+      APP.sales.unshift(sale);APP.billNo++;
+      cart.forEach(function(i){var p=APP.inventory.find(function(x){return x.id===i.id});if(p)p.stock=Math.max(0,p.stock-i.qty)});
+      cart=[];save();beep(1200,100);setTimeout(function(){beep(1600,80)},100);
+      toast('Sale #'+String(sale.billNo).padStart(3,'0')+' completed! ₹'+sale.total.toFixed(0),'success');
+      
+      // Show POS bill immediately
+      var posBill=generatePOSBill(sale);
+      openModal('<div style="display:flex;justify-content:space-between;margin-bottom:16px;"><h3>🧾 Bill #'+String(sale.billNo).padStart(3,'0')+'</h3><div class="btn-group"><button class="btn btn-o btn-sm" onclick="window._printPos()"><i class="fas fa-print"></i> Print POS</button><button class="btn btn-p btn-sm" onclick="window._printA4()"><i class="fas fa-print"></i> Print A4</button><button class="btn btn-s btn-sm" onclick="document.getElementById(\'modalOverlay\').classList.remove(\'active\')">Close</button></div></div><div style="text-align:center;">'+posBill+'</div>');
+      window._printPos=function(){var w=window.open('','_blank','width=350,height=600');w.document.write(posBill);w.document.close();setTimeout(function(){w.print()},300)};
+      window._printA4=function(){var w=window.open('','_blank','width=800,height=900');w.document.write(generateA4Bill(sale));w.document.close();setTimeout(function(){w.print()},300)};
+      render();
+    }
+    
+    function generateA4Bill(sale){
+      var bd=new Date(sale.date).toLocaleDateString('en-IN');
+      var h='<div class="a4-bill"><div class="h"><div><h3>'+APP.settings.company+'</h3><p>GSTIN:'+APP.settings.gstin+'</p></div><div><h2>TAX INVOICE</h2><p>#'+String(sale.billNo).padStart(3,'0')+' | '+bd+'</p></div></div><p><b>To:</b> '+sale.customer+'</p><table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amt</th></tr>';
+      sale.items.forEach(function(i){h+='<tr><td>'+i.name+'</td><td>'+i.qty+'</td><td>₹'+i.price+'</td><td>₹'+(i.price*i.qty)+'</td></tr>'});
+      h+='</table><h3 style="text-align:right;">Total:₹'+sale.total.toFixed(2)+'</h3></div>';
+      return h;
+    }
+    
+    function showDualBillPreview(){
+      if(cart.length===0){toast('Cart empty','error');return}
+      var st=cart.reduce(function(s,i){return s+i.price*i.qty},0),tx=st*0.09,total=st+tx*2;
+      var tempSale={billNo:APP.billNo,date:new Date().toISOString(),customer:selectedCustomer.name,items:JSON.parse(JSON.stringify(cart)),subtotal:st,tax:tx*2,total:total,status:'pending',payment:'Cash'};
+      var posBill=generatePOSBill(tempSale);
+      var a4Bill=generateA4Bill(tempSale);
+      openModal('<div style="display:flex;justify-content:space-between;margin-bottom:20px;"><h3>📄 Print Preview</h3><div class="btn-group"><button class="btn btn-o btn-sm" onclick="window._pt()">🧾 Print POS</button><button class="btn btn-p btn-sm" onclick="window._pa()">📋 Print A4</button><button class="btn btn-s btn-sm" onclick="window._cs(\'Cash\')">💵 Cash</button><button class="btn btn-p btn-sm" onclick="window._cs(\'UPI\')">📱 UPI</button><button class="btn btn-o btn-sm" onclick="window._cs(\'Card\')">💳 Card</button></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;"><div><h4 style="text-align:center;">🧾 POS Thermal</h4>'+posBill+'</div><div><h4 style="text-align:center;">📋 A4 Retail</h4>'+a4Bill+'</div></div>');
+      window._pt=function(){var w=window.open('','_blank','width=350,height=600');w.document.write(posBill);w.document.close();setTimeout(function(){w.print()},300)};
+      window._pa=function(){var w=window.open('','_blank','width=800,height=900');w.document.write(a4Bill);w.document.close();setTimeout(function(){w.print()},300)};
+      window._cs=function(mode){closeModal();completeSale(mode)};
+    }
+
+    function searchBillForReturn(){var v=document.getElementById('returnBillSearch').value.trim();if(!v){toast('Enter bill number','error');return}var bn=parseInt(v.replace('#',''));var bill=APP.sales.find(function(s){return s.billNo===bn});if(!bill){toast('Not found!','error');return}if(bill._returned){toast('Already returned!','error');return}selectedReturnBill=bill;returnItems=bill.items.map(function(item){return{id:item.id,name:item.name,price:item.price,originalQty:item.qty,returnQty:0}});document.getElementById('returnBillInfo').innerHTML='<div class="card" style="background:#fef3c7;"><strong>Bill #'+String(bill.billNo).padStart(3,'0')+'</strong> | '+bill.customer+' | ₹'+bill.total.toFixed(2)+'</div>';document.getElementById('returnItemsList').innerHTML=returnItems.map(function(item,idx){return'<div style="display:flex;gap:8px;padding:8px;background:var(--bg);border-radius:8px;margin:4px 0;"><span style="flex:2;">'+item.name+' (Sold:'+item.originalQty+')</span><span>₹'+item.price+'</span><input type="number" min="0" max="'+item.originalQty+'" value="0" data-idx="'+idx+'" class="rq" style="width:60px;"><span id="ramt_'+idx+'">₹0</span></div>'}).join('');document.getElementById('returnSection').style.display='block';document.querySelectorAll('.rq').forEach(function(inp){inp.oninput=function(){var idx=parseInt(this.dataset.idx);var qty=Math.max(0,Math.min(parseInt(this.value)||0,returnItems[idx].originalQty));this.value=qty;returnItems[idx].returnQty=qty;document.getElementById('ramt_'+idx).textContent='₹'+(returnItems[idx].price*qty).toFixed(2);var total=returnItems.reduce(function(s,i){return s+i.price*i.returnQty},0);document.getElementById('returnTotal').textContent='₹'+(total+total*0.18).toFixed(2)}})}
+    
+    function processReturn(){if(!selectedReturnBill)return;var itemsToReturn=returnItems.filter(function(i){return i.returnQty>0});if(itemsToReturn.length===0){toast('Select items','error');return}var refundTotal=itemsToReturn.reduce(function(s,i){return s+i.price*i.returnQty},0);var record={returnNo:'RET-'+APP.returnNo,originalBillNo:selectedReturnBill.billNo,date:new Date().toISOString(),customer:selectedReturnBill.customer,items:itemsToReturn,refundAmount:refundTotal+refundTotal*0.18,refundMode:document.getElementById('refundMode').value};APP.returns.unshift(record);APP.returnNo++;itemsToReturn.forEach(function(i){var p=APP.inventory.find(function(x){return x.id===i.id});if(p)p.stock+=i.returnQty});selectedReturnBill._returned=true;save();toast('Return #'+record.returnNo+' processed!','success');render()}
+
+    function render(){
+      var area=document.getElementById('pageContent');
+      if(currentPage==='dashboard'){
+        area.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px;"><div class="card"><div style="font-size:1.8rem;font-weight:700;">₹'+APP.sales.reduce(function(s,i){return s+i.total},0).toLocaleString('en-IN')+'</div><div class="stat-label">Total Sales</div></div><div class="card"><div style="font-size:1.8rem;font-weight:700;">'+APP.returns.length+'</div><div class="stat-label">Returns</div></div><div class="card"><div style="font-size:1.8rem;font-weight:700;">'+APP.sales.length+'</div><div class="stat-label">Bills</div></div></div><div class="card"><h4>Recent Bills</h4>'+APP.sales.slice(0,5).map(function(s){return'<div style="padding:8px 0;border-bottom:1px solid var(--bd);">#'+String(s.billNo).padStart(3,'0')+' - '+s.customer+' - ₹'+s.total.toFixed(2)+(s._returned?' <span class="badge badge-w">Returned</span>':' <span class="badge badge-s">Paid</span>')+'</div>'}).join('')+'</div>';
+      }else if(currentPage==='billing'){
+        var st=cart.reduce(function(s,i){return s+i.price*i.qty},0);
+        area.innerHTML='<div class="split"><div><div class="btn-group" style="margin-bottom:12px;"><select id="cs">'+APP.customers.map(function(c){return'<option value="'+c.id+'">'+c.name+'</option>'}).join('')+'</select><button class="btn btn-o btn-sm" id="cc">Clear (Esc)</button><button class="btn btn-p" id="pb">🖨️ Print (F4)</button></div><div class="search-wrapper"><input placeholder="🔍 Search or scan barcode... (Ctrl+F)" id="si" autocomplete="off"><div class="search-dropdown" id="sd"></div></div><div style="display:grid;gap:8px;max-height:350px;overflow-y:auto;margin-top:10px;">'+APP.inventory.map(function(p){return'<div class="card" style="padding:12px;display:flex;justify-content:space-between;"><div>'+p.name+' <small>📱'+p.barcode+' ₹'+p.price+'</small></div><button class="btn btn-o btn-sm ai" data-id="'+p.id+'">+Add</button></div>'}).join('')+'</div></div><div class="card"><h4>🛒 Cart ('+cart.length+')</h4>'+cart.map(function(i){return'<div class="cart-item">'+i.name+' x'+i.qty+' <span>₹'+(i.price*i.qty).toFixed(2)+'</span></div>'}).join('')+'<hr><h3>Total:₹'+(st+st*0.18).toFixed(2)+'</h3><div class="btn-group" style="margin-top:8px;"><button class="btn btn-s btn-sm" onclick="completeSale(\'Cash\')">💵 Cash</button><button class="btn btn-p btn-sm" onclick="completeSale(\'UPI\')">📱 UPI</button><button class="btn btn-o btn-sm" onclick="completeSale(\'Card\')">💳 Card</button></div></div></div>';
+      }else if(currentPage==='returns'){
+        area.innerHTML='<div class="card"><h4>🔄 Return/Refund</h4><div class="btn-group" style="margin:12px 0;"><input placeholder="Bill number" id="returnBillSearch" style="width:200px;"><button class="btn btn-d" id="searchReturnBtn">Search Bill</button></div><div id="returnBillInfo"></div><div id="returnSection" style="display:none;"><h4>Select Items</h4><div id="returnItemsList"></div><div style="background:var(--bg);padding:12px;border-radius:8px;margin:8px 0;"><strong>Total Refund: </strong><span id="returnTotal">₹0</span></div><select id="refundMode" style="width:auto;"><option>Cash</option><option>UPI</option><option>Card</option></select><button class="btn btn-d btn-sm" id="processReturnBtn" style="margin-left:8px;">Process Return</button></div></div><div class="card"><h4>Return History</h4><table><tr><th>Return#</th><th>Bill</th><th>Amount</th></tr>'+APP.returns.map(function(r){return'<tr><td>'+r.returnNo+'</td><td>#'+String(r.originalBillNo).padStart(3,'0')+'</td><td>-₹'+r.refundAmount.toFixed(2)+'</td></tr>'}).join('')+'</table></div>';
+      }else if(currentPage==='bills'){
+        area.innerHTML='<div class="card"><table><tr><th>Bill#</th><th>Date</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th></tr>'+APP.sales.map(function(s){return'<tr><td>#'+String(s.billNo).padStart(3,'0')+'</td><td>'+new Date(s.date).toLocaleDateString('en-IN')+'</td><td>'+s.customer+'</td><td>₹'+s.total.toFixed(2)+'</td><td>'+(s.payment||'Cash')+'</td><td><span class="badge '+(s._returned?'badge-w':'badge-s')+'">'+(s._returned?'Returned':'Paid')+'</span></td></tr>'}).join('')+'</table></div>';
+      }else if(currentPage==='inventory'){
+        area.innerHTML='<div class="card"><table><tr><th>Product</th><th>Barcode</th><th>Price</th><th>Stock</th></tr>'+APP.inventory.map(function(p){return'<tr><td>'+p.name+'</td><td><code>'+p.barcode+'</code></td><td>₹'+p.price+'</td><td><span class="badge '+(p.stock<10?'badge-d':'badge-s')+'">'+p.stock+'</span></td></tr>'}).join('')+'</table></div>';
+      }else if(currentPage==='settings'){
+        area.innerHTML='<div class="card" style="max-width:500px;"><h4>Settings</h4><label>Company</label><input value="'+APP.settings.company+'" id="sc"><label>GSTIN</label><input value="'+APP.settings.gstin+'" id="sg"><label>UPI ID</label><input value="'+APP.settings.upiId+'" id="up"><label>Tax Rate (%)</label><input type="number" value="'+APP.settings.taxRate+'" id="tx"><button class="btn btn-p btn-sm" id="ss" style="margin-top:8px;">Save</button></div>';
+      }
+      attachEv();
+    }
+    
+    function attachEv(){
+      var pb=document.getElementById('pb');if(pb)pb.onclick=showDualBillPreview;
+      var cc=document.getElementById('cc');if(cc)cc.onclick=function(){cart=[];save();render()};
+      var cs=document.getElementById('cs');if(cs)cs.onchange=function(){selectedCustomer=APP.customers.find(function(c){return c.id===parseInt(cs.value)})||APP.customers[1]};
+      document.querySelectorAll('.ai').forEach(function(b){b.onclick=function(){addToCart(parseInt(this.dataset.id))}});
+      var srb=document.getElementById('searchReturnBtn');if(srb)srb.onclick=searchBillForReturn;
+      var prb=document.getElementById('processReturnBtn');if(prb)prb.onclick=processReturn;
+      var ss=document.getElementById('ss');if(ss)ss.onclick=function(){APP.settings.company=document.getElementById('sc').value;APP.settings.gstin=document.getElementById('sg').value;APP.settings.upiId=document.getElementById('up').value;APP.settings.taxRate=parseFloat(document.getElementById('tx').value)||18;save();toast('Saved','success')};
+      
+      var si=document.getElementById('si'),sd=document.getElementById('sd');
+      if(si&&sd){
+        si.oninput=function(){var q=si.value.trim().toLowerCase();if(!q){sd.classList.remove('active');return}var filtered=APP.inventory.filter(function(p){return p.name.toLowerCase().indexOf(q)!==-1||p.barcode.indexOf(q)!==-1});sd.innerHTML=filtered.map(function(p){return'<div class="dropdown-item" data-id="'+p.id+'">'+p.name+' <span>📱'+p.barcode+' ₹'+p.price+'</span></div>'}).join('');sd.classList.add('active');sd.querySelectorAll('.dropdown-item').forEach(function(d){d.onclick=function(){addToCart(parseInt(this.dataset.id));si.value='';sd.classList.remove('active')}})};
+        document.addEventListener('keydown',function(e){
+          if(currentPage!=='billing')return;if(document.activeElement!==si)return;
+          var ct=Date.now(),td=ct-lastKeyTime;
+          if(td<50&&e.key.length===1){barcodeBuffer+=e.key;document.getElementById('scannerDot').classList.add('scanning')}
+          else if(td>=50&&e.key.length===1){barcodeBuffer=e.key}
+          lastKeyTime=ct;if(barcodeTimer)clearTimeout(barcodeTimer);
+          barcodeTimer=setTimeout(function(){if(barcodeBuffer.length>=8){var prod=APP.inventory.find(function(p){return p.barcode===barcodeBuffer.trim()});if(prod){addToCart(prod.id);beep(1200,80);toast(prod.name+' scanned!','success');si.value=''}else{beep(300,150);toast('Barcode not found: '+barcodeBuffer,'error')}}barcodeBuffer='';document.getElementById('scannerDot').classList.remove('scanning')},100);
+        });
+      }
+    }
+
+    document.addEventListener('keydown',function(e){
+      if(document.getElementById('appScreen').style.display==='none')return;
+      if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();if(currentPage!=='billing')navigate('billing');else{var s=document.getElementById('si');if(s)s.focus()}}
+      if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();if(currentPage==='billing')completeSale('Cash')}
+      if(e.key==='F2'){e.preventDefault();cart=[];save();navigate('billing');toast('New bill','success')}
+      if(e.key==='F4'){e.preventDefault();if(currentPage==='billing')showDualBillPreview()}
+      if(e.key==='Escape'){if(currentPage==='billing'&&cart.length>0){e.preventDefault();cart=[];save();render();toast('Cleared','warning')}}
+    });
+    
+    render();
+  </script>
+</body>
+</html>
